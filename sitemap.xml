@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.nextcoremedical.com/about/</loc></url>
   <url><loc>https://www.nextcoremedical.com/ai-lab/</loc></url>
+  <url><loc>https://www.nextcoremedical.com/es/about/</loc></url>
   <url><loc>https://www.nextcoremedical.com/es/ai-lab/</loc></url>
   <url><loc>https://www.nextcoremedical.com/es/hospitals/</loc></url>
   <url><loc>https://www.nextcoremedical.com/es/imaging/</loc></url>
   <url><loc>https://www.nextcoremedical.com/es/</loc></url>
   <url><loc>https://www.nextcoremedical.com/es/mri-ai/</loc></url>
+  <url><loc>https://www.nextcoremedical.com/es/partners/</loc></url>
   <url><loc>https://www.nextcoremedical.com/es/platform/</loc></url>
   <url><loc>https://www.nextcoremedical.com/es/practices/</loc></url>
+  <url><loc>https://www.nextcoremedical.com/es/proof/</loc></url>
   <url><loc>https://www.nextcoremedical.com/es/see-it-work/</loc></url>
   <url><loc>https://www.nextcoremedical.com/es/surgery-centers/</loc></url>
   <url><loc>https://www.nextcoremedical.com/es/trust/</loc></url>
@@ -32,8 +36,10 @@
   <url><loc>https://www.nextcoremedical.com/imaging/</loc></url>
   <url><loc>https://www.nextcoremedical.com/</loc></url>
   <url><loc>https://www.nextcoremedical.com/mri-ai/</loc></url>
+  <url><loc>https://www.nextcoremedical.com/partners/</loc></url>
   <url><loc>https://www.nextcoremedical.com/platform/</loc></url>
   <url><loc>https://www.nextcoremedical.com/practices/</loc></url>
+  <url><loc>https://www.nextcoremedical.com/proof/</loc></url>
   <url><loc>https://www.nextcoremedical.com/see-it-work/</loc></url>
   <url><loc>https://www.nextcoremedical.com/surgery-centers/</loc></url>
   <url><loc>https://www.nextcoremedical.com/trust/</loc></url>
