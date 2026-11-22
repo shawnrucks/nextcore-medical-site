@@ -913,6 +913,8 @@ footer .wm{font-size:18px;color:var(--ink)}
 .mh{padding:clamp(28px,4vw,56px) 0 clamp(40px,5vw,72px)}
 .mh-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1560px;margin:0 auto;padding:0 var(--gut)}
 .mh-h1{font-size:clamp(44px,5vw,84px);letter-spacing:-.065em;line-height:.92;margin:18px 0 0}
+h2 .sv{display:inline-block;line-height:1.06;margin-top:.14em}
+.st-h1 .sv{margin-top:.16em}
 .mh-h1 span{display:block}.mh-h1 .sv{color:var(--grey);font-size:.62em;line-height:1.05;margin-top:.12em}
 .anim .mh-h1 > span{animation:rise 1.1s var(--ease) both}.anim .mh-h1 > span:nth-child(2){animation-delay:.14s}
 .mh-lede{font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:#3F4441;max-width:44ch;margin:20px 0 0}
@@ -1292,24 +1294,17 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
   </div>
 </header>
 <main id="top">
-<section class="n-hero">
+<section class="stage-hero">
   <div class="wrap">
-    <div class="mono crumb"><a href="/">Nextcore Medical</a> · About</div>
-    <div class="n-hero-grid" style="margin-top:clamp(20px,3vw,36px)">
-      <div>
-        <h1><span>About us.</span><span class="sv">The healthcare practice of Nextcore AI.</span></h1>
-        <p class="lede" data-r style="margin-top:32px;color:var(--ink);font-weight:500">Nextcore AI is an AI-first company. We rebuilt how our sister company, deverus, runs on AI, then built NextOS so other organizations can do the same. Nextcore Medical brings that work to hospitals, surgery centers, practices and imaging centers.</p>
-        <div class="e-ctas" data-r="2">
-          <a class="pill" href="#believe">What we believe <span class="arr">↓</span></a>
-          <a class="pill ghost" href="#contact">Talk to us</a>
-        </div>
-      </div>
-      <div class="stack" data-r="2" aria-hidden="true">
-        <div class="sc sc1"><span class="chip">Nextcore AI</span><b>An AI-first company</b><span class="s">Miami, Florida</span></div>
-        <div class="sc sc2"><span class="chip">deverus</span><b>Where we proved it</b><span class="s">Regulated personal data</span></div>
-        <div class="sc sc3"><span class="chip">NextOS</span><b>Our AI operations platform</b><span class="s">People approve every step</span></div>
-      </div>
-    </div>
+    <div class="mono crumb" style="text-align:center"><a href="/">Nextcore Medical</a> · About</div>
+    <h1 class="st-h1"><span>About us.</span><span class="sv">The healthcare practice of Nextcore AI.</span></h1>
+    <p class="st-lede" data-r>Nextcore AI is an AI-first company. We rebuilt how our sister company, deverus, runs on AI, then built NextOS so other organizations can do the same. Nextcore Medical brings that work to hospitals, surgery centers, practices and imaging centers.</p>
+    <div class="st-ctas" data-r="2"><a class="pill" href="#believe">What we believe <span class="arr">↓</span></a><a class="pill ghost" href="#contact">Talk to us</a></div>
+  </div>
+  <div class="stagex" data-r="2">
+    <div class="stage-glow" aria-hidden="true"></div>
+    <div class="stage-frame" style="background:#F6F5F1 url(/demos/needs-attention/poster.png) center/cover"><iframe src="/demos/needs-attention/" title="NextOS demo: Needs attention (fictional, sample data)"></iframe></div>
+    <p class="stage-cap mono"><span class="htag live">Live in NextOS</span><span>Fictional surgery center · sample data</span></p>
   </div>
 </section>
 <div id="believe"></div><section style="padding-top:0">
@@ -1343,6 +1338,41 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
       <div class="d" data-r="1"><span class="mono" style="color:var(--grey)">01</span><h3>Proven at deverus</h3><p>AI agents run releases, cloud operations, support and integrations at our sister company, with a person approving every production change.</p></div>
       <div class="d" data-r="2"><span class="mono" style="color:var(--grey)">02</span><h3>Built for regulated data</h3><p>deverus handles Social Security numbers, birth dates and criminal records. Least access and a full record were never optional.</p></div>
       <div class="d" data-r="3"><span class="mono" style="color:var(--grey)">03</span><h3>Now in medicine</h3><p>The same platform, set up for the back office of medicine, starting narrow and measured against your own baseline.</p></div>
+    </div>
+  </div>
+</section>
+<section id="learned">
+  <div class="wrap">
+    <div class="kicker mono" data-r><b>What we learned there</b>Now in NextOS</div>
+    <h2 data-r="2">Built from real work.<br><span class="sv">Shown on fictional organizations.</span></h2>
+    <div class="fzs">
+    <article class="fz" data-r>
+      <div class="fz-card t1"><div class="fz-win" style="background:#F6F5F1 url(/demos/screening-qa/poster-f.png) center/cover"><iframe src="/demos/screening-qa/?focus=1" title="NextOS demo: deverus Workflow AS" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">01 · deverus Workflow AS · <span class="htag live">Live in NextOS</span></span>
+        <h3>Quality review on every report.</h3>
+        <p>More than 5,500 orders and reviews in its first 45 days, and about 50 hours of QA work a week given back to the team.</p>
+        <ul><li>Locked checklist</li><li>Mismatches held for a person</li><li>Every check on the record</li></ul>
+      </div>
+    </article>
+    <article class="fz rev" data-r>
+      <div class="fz-card t4"><div class="fz-win" style="background:#F6F5F1 url(/demos/take-control/poster-f.png) center/cover"><iframe src="/demos/take-control/?focus=1" title="NextOS demo: Take control" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">02 · Take control · <span class="htag live">Live in NextOS</span></span>
+        <h3>People can always take the wheel.</h3>
+        <p>Every agent works on its own computer. Watch it, take over, and hand it back.</p>
+        <ul><li>Live view</li><li>Take over in one click</li><li>The agent finishes after</li></ul>
+      </div>
+    </article>
+    <article class="fz" data-r>
+      <div class="fz-card t3"><div class="fz-win" style="background:#F6F5F1 url(/demos/payment-posting/poster-f.png) center/cover"><iframe src="/demos/payment-posting/?focus=1" title="NextOS demo: Insurance payment posting" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">03 · Insurance payment posting · <span class="htag supervised">In supervised testing</span></span>
+        <h3>The first job in healthcare.</h3>
+        <p>About 250 EOBs a day for a healthcare client, read, matched and prepared for posting. Nothing is posted until a person approves.</p>
+        <ul><li>Any payer, any format</li><li>Exceptions go to a person</li><li>Posted after approval</li></ul>
+      </div>
+    </article>
     </div>
   </div>
 </section>

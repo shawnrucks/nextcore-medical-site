@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background check quality review · Nextcore Medical demo</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../_/shell.css"><link rel="stylesheet" href="../_/med-demo.css"></head><body>
+<div class="fit" id="fit"><div class="app"><aside class="side" id="side"></aside><section class="main"></section></div></div>
+<script src="../_/shell.js"></script><script src="../_/med-demo.js"></script>
+<script>
+// title: Background check quality review
+NX.agentDemo({
+  ws:'screen', agent:'QA Review Agent', topSub:'Completed reports · today', tag:'Live in NextOS', badge:3,
+  q:'Run today’s quality review on completed reports.',
+  portal:{ name:'Screening platform', url:'platform.northline.example/qa/queue', nav:['Queue','Report','Order'], views:{
+    q:{ type:'table', nav:'Queue', url:'platform.northline.example/qa/queue', title:'Completed reports · ready for review', sub:'today',
+      cols:['ORDER','CLIENT','SEARCHES','STATUS'], w:'.9fr 1.4fr .8fr 1fr',
+      rows:[['NL-40218','Ridgeway Staffing','6','[ok]Passed'],['NL-40219','Ridgeway Staffing','4','[ok]Passed'],['NL-40221','Harborview Logistics','7','[wt]Checking'],['NL-40224','Pine Valley Schools','5','[ok]Passed']], hl:[2] },
+    rep:{ type:'doc', nav:'Report', url:'platform.northline.example/orders/NL-40221/report', title:'Report · NL-40221', sub:'county criminal search',
+      html:'<b>Applicant:</b> Jordan M. · DOB 04/12/1991<br><b>County search:</b> Lake County · 1 record found<br><b>Record:</b> Jordan M. · <mark>DOB 04/21/1991</mark> · misdemeanor, 2016<br><b>Identifiers on the order:</b> name and DOB · <mark>the birth dates don’t match</mark>' },
+    ord:{ type:'table', nav:'Order', url:'platform.northline.example/orders/NL-40221', title:'Order rules · Harborview Logistics', sub:'what a report needs before it goes out',
+      cols:['CHECK','RESULT'], w:'2fr 1fr',
+      rows:[['Every search returned','[ok]Yes'],['Record matches two identifiers','[no]No'],['Required disclosures attached','[ok]Yes'],['Client’s reporting rules applied','[ok]Yes']], hl:[1] }
+  }},
+  steps:[
+    {k:'Opening the review queue', d:'142 completed reports today', v:'q'},
+    {k:'Checking each report against its order', d:'the same locked checklist every time', v:'rep'},
+    {k:'One record doesn’t match', d:'birth dates differ on NL-40221', v:'ord', flash:1},
+    {k:'Holding it for a person', d:'nothing goes out on a guess', v:'q', flash:2}
+  ],
+  answer:[
+    '<p>I reviewed 142 completed reports. 139 passed every check and are ready to release. 3 are held for a person, including NL-40221, where the record’s birth date doesn’t match the applicant’s.</p>'
+  ],
+  approve:{ title:'Release 139 reports to clients?', lines:['139 reports passed every check','3 held for Taylor, with the reason for each','Every check on the record'], btn:'Approve and release' },
+  result:[['ok','Released to clients: 139'],['wt','3 held for Taylor'],['bl','Checklist version 12 · locked']],
+  after:['<p class="muted">The checklist is a locked routine, taught in chat and approved before it ran. It runs the same way on every report, and any change needs Taylor’s sign-off.</p>'],
+  caps:['The agent opens today’s completed reports','It runs the same locked checklist on each one','A mismatch is held, never guessed','Taylor approves the release; every check is recorded'],
+  len:34
+});
+
+</script></body></html>

@@ -913,6 +913,8 @@ footer .wm{font-size:18px;color:var(--ink)}
 .mh{padding:clamp(28px,4vw,56px) 0 clamp(40px,5vw,72px)}
 .mh-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1560px;margin:0 auto;padding:0 var(--gut)}
 .mh-h1{font-size:clamp(44px,5vw,84px);letter-spacing:-.065em;line-height:.92;margin:18px 0 0}
+h2 .sv{display:inline-block;line-height:1.06;margin-top:.14em}
+.st-h1 .sv{margin-top:.16em}
 .mh-h1 span{display:block}.mh-h1 .sv{color:var(--grey);font-size:.62em;line-height:1.05;margin-top:.12em}
 .anim .mh-h1 > span{animation:rise 1.1s var(--ease) both}.anim .mh-h1 > span:nth-child(2){animation-delay:.14s}
 .mh-lede{font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:#3F4441;max-width:44ch;margin:20px 0 0}
@@ -1292,24 +1294,17 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
   </div>
 </header>
 <main id="top">
-<section class="n-hero">
+<section class="stage-hero">
   <div class="wrap">
-    <div class="mono crumb"><a href="/es/">Nextcore Medical</a> · Prueba</div>
-    <div class="n-hero-grid" style="margin-top:clamp(20px,3vw,36px)">
-      <div>
-        <h1><span>Probado en producción.</span><span class="sv">Primero en nuestra propia empresa.</span></h1>
-        <p class="lede" data-r style="margin-top:32px;color:var(--ink);font-weight:500">Antes de ofrecer NextOS a cualquiera en medicina, pusimos agentes de IA a trabajar en nuestra empresa hermana, deverus. Opera una plataforma de verificación de antecedentes que maneja números de Seguro Social, fechas de nacimiento y antecedentes penales. Otra industria, el mismo tipo de datos que proteger y la misma regla: una persona aprueba cada paso.</p>
-        <div class="e-ctas" data-r="2">
-          <a class="pill" href="#numbers">Vea los números <span class="arr">↓</span></a> <a class="pill ghost" href="#contact">Hable con nosotros</a>
-        </div>
-      </div>
-      <div class="stack" data-r="2" aria-hidden="true">
-        <div class="sc sc1"><span class="chip">8 meses</span><b>Funcionando cada día</b><span class="s">Para clientes de deverus</span></div>
-        <div class="sc sc2"><span class="chip">100+</span><b>Automatizaciones en vivo</b><span class="s">En unos 24 entornos</span></div>
-        <div class="sc sc3"><span class="chip">181</span><b>Lanzamientos en una semana</b><span class="s">Cada uno aprobado por una persona</span></div>
-        <div class="sc sc4"><span class="chip wait">Supervisado</span><b>Registro de pagos en salud</b><span class="s">Unas 250 EOB al día</span></div>
-      </div>
-    </div>
+    <div class="mono crumb" style="text-align:center"><a href="/es/">Nextcore Medical</a> · Prueba</div>
+    <h1 class="st-h1"><span>Probado en producción.</span><span class="sv">Primero en nuestra propia empresa.</span></h1>
+    <p class="st-lede" data-r>Antes de ofrecer NextOS a cualquiera en medicina, pusimos agentes de IA a trabajar en nuestra empresa hermana, deverus. Opera una plataforma de verificación de antecedentes que maneja números de Seguro Social, fechas de nacimiento y antecedentes penales. Otra industria, el mismo tipo de datos que proteger y la misma regla: una persona aprueba cada paso.</p>
+    <div class="st-ctas" data-r="2"><a class="pill" href="#numbers">Vea las cifras <span class="arr">↓</span></a><a class="pill ghost" href="#contact">Hable con nosotros</a></div>
+  </div>
+  <div class="stagex" data-r="2">
+    <div class="stage-glow" aria-hidden="true"></div>
+    <div class="stage-frame" style="background:#F6F5F1 url(/es/demos/payment-posting/poster.png) center/cover"><iframe src="/es/demos/payment-posting/" title="Demo de NextOS: Registro de pagos de seguros (ficticio, datos de muestra)"></iframe></div>
+    <p class="stage-cap mono"><span class="htag supervised">En pruebas supervisadas</span><span>Centro quirúrgico ficticio · datos de muestra</span></p>
   </div>
 </section>
 <div id="numbers"></div><section class="" style="padding-top:0">
@@ -1340,6 +1335,50 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
         <h3>Cada EOB, en cualquier formato.</h3>
         <p>Un cliente de salud recibe unas 250 explicaciones de beneficios al día de muchas aseguradoras, cada una con su propio formato. Los agentes leen cada una, encuentran al paciente y el reclamo, revisan los montos y preparan el registro en QuickBooks. Todo lo que no coincide pasa a una persona.</p>
         <ul><li>PDF, descargas de portales y documentos escaneados</li><li>Las excepciones pasan a una persona, nunca se adivinan</li><li>Se registra en la contabilidad solo después de la aprobación</li><li>Cada EOB y cada coincidencia en el registro</li></ul>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+<section id="deverus">
+  <div class="wrap">
+    <div class="kicker mono" data-r><b>En deverus</b>En funcionamiento en NextOS</div>
+    <h2 data-r="2">Lo que funciona allí hoy.<br><span class="sv">Mostrado con empresas ficticias.</span></h2>
+    <div class="fzs">
+    <article class="fz" data-r>
+      <div class="fz-card t1"><div class="fz-win" style="background:#F6F5F1 url(/es/demos/screening-qa/poster-f.png) center/cover"><iframe src="/es/demos/screening-qa/?focus=1" title="Demo de NextOS: Revisión de calidad de informes" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">01 · Revisión de calidad de informes · <span class="htag live">En funcionamiento en NextOS</span></span>
+        <h3>Cada informe, revisado antes de salir.</h3>
+        <p>deverus Workflow AS hace la revisión de calidad de las verificaciones de antecedentes terminadas. En sus primeros 45 días gestionó más de 5,500 órdenes y revisiones, y devolvió al equipo unas 50 horas semanales de control de calidad. Un informe que no pasa se retiene para una persona.</p>
+        <ul><li>La misma lista bloqueada en cada informe</li><li>Discrepancias retenidas, nunca adivinadas</li><li>Una persona aprueba la entrega</li></ul>
+      </div>
+    </article>
+    <article class="fz rev" data-r>
+      <div class="fz-card t2"><div class="fz-win" style="background:#F6F5F1 url(/es/demos/needs-attention/poster-f.png) center/cover"><iframe src="/es/demos/needs-attention/?focus=1" title="Demo de NextOS: Requiere atención" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">02 · Requiere atención · <span class="htag live">En funcionamiento en NextOS</span></span>
+        <h3>Solo las excepciones llegan a las personas.</h3>
+        <p>Los agentes atienden las órdenes rutinarias. Lo que no pueden terminar llega a una sola lista, con el motivo y el responsable, para que el personal dedique su día a los casos difíciles.</p>
+        <ul><li>Una sola lista para todos los agentes</li><li>El motivo en cada elemento</li><li>Resuelto por la persona responsable</li></ul>
+      </div>
+    </article>
+    <article class="fz" data-r>
+      <div class="fz-card t4"><div class="fz-win" style="background:#F6F5F1 url(/es/demos/take-control/poster-f.png) center/cover"><iframe src="/es/demos/take-control/?focus=1" title="Demo de NextOS: Tomar el control" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">03 · Tomar el control · <span class="htag live">En funcionamiento en NextOS</span></span>
+        <h3>Véalo en vivo. Tome el volante.</h3>
+        <p>Cada agente trabaja en su propia computadora. El personal ve su pantalla, toma el control cuando un sitio cambia y se lo devuelve. El agente espera y luego termina.</p>
+        <ul><li>Vista en vivo de cada agente</li><li>Tome el control con un clic</li><li>Devuélvaselo y termina</li></ul>
+      </div>
+    </article>
+    <article class="fz rev" data-r>
+      <div class="fz-card t3"><div class="fz-win" style="background:#F6F5F1 url(/es/demos/routines/poster-f.png) center/cover"><iframe src="/es/demos/routines/?focus=1" title="Demo de NextOS: Rutinas bloqueadas" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">04 · Rutinas bloqueadas · <span class="htag live">En funcionamiento en NextOS</span></span>
+        <h3>Se enseña una vez y se ejecuta igual.</h3>
+        <p>El personal enseña una rutina por chat. Se revisa y se bloquea antes de ejecutarse, y los cambios requieren la aprobación del responsable.</p>
+        <ul><li>Enseñada en lenguaje sencillo</li><li>Bloqueada antes de la primera ejecución</li><li>Se conserva cada versión</li></ul>
       </div>
     </article>
     </div>

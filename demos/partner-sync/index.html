@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referral network sync · Nextcore Medical demo</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../_/shell.css"><link rel="stylesheet" href="../_/med-demo.css"></head><body>
+<div class="fit" id="fit"><div class="app"><aside class="side" id="side"></aside><section class="main"></section></div></div>
+<script src="../_/shell.js"></script><script src="../_/med-demo.js"></script>
+<script>
+// title: Referral network sync
+NX.agentDemo({
+  ws:'cedar', agent:'Referral Agent', topSub:'Network referrals · in sync', tag:'Set up with you', badge:1,
+  q:'Sync this morning’s referrals from the Bayline network into our EHR.',
+  portal:{ name:'Bayline Care Network', url:'app.baylinenetwork.example/referrals', nav:['Network','EHR','Update'], views:{
+    net:{ type:'table', site:'Bayline Care Network', nav:'Network', url:'app.baylinenetwork.example/referrals/inbound', title:'Inbound referrals · Cedar Orthopedic', sub:'referral network platform',
+      cols:['SENT','FROM','PATIENT','STATUS'], w:'.8fr 1.6fr 1fr 1fr',
+      rows:[['7:58 AM','Pine Clinic · Dr. Kim','Ana R.','[wt]Sent'],['7:31 AM','Bayside Family Medicine','Thomas G.','[wt]Sent'],['7:05 AM','Northpoint Urgent Care','Lee S.','[wt]Sent']], hl:[0,1,2] },
+    ehr:{ type:'table', site:'Cedar EHR', nav:'EHR', url:'ehr.cedarortho.example/referrals/new', title:'New referrals · Cedar EHR', sub:'matched by name, birth date and insurance',
+      cols:['PATIENT','MATCH','DOCUMENTS','APPOINTMENT'], w:'1fr 1fr 1fr 1.2fr',
+      rows:[['Ana R.','[ok]Existing chart','[ok]Filed','[ok]Nov 24 · 9:15'],['Thomas G.','[ok]New chart','[ok]Filed','[ok]Nov 21 · 10:30'],['Lee S.','[no]Two charts match','[wt]Held','[wt]Needs a person']], okr:[0,1], hl:[2] },
+    upd:{ type:'form', site:'Bayline Care Network', nav:'Update', url:'app.baylinenetwork.example/referrals/status', title:'Status back to the network', sub:'Draft · not sent',
+      fields:[['Ana R.','Accepted · scheduled Nov 24'],['Thomas G.','Accepted · scheduled Nov 21'],['Lee S.','Received · under review'],['Updated by','Referral Agent for Cedar Orthopedic']], btns:['Send updates','Save draft'] }
+  }},
+  steps:[
+    {k:'Reading the network inbox', d:'3 new referrals since 7 AM', v:'net', flash:0},
+    {k:'Matching each patient in the EHR', d:'2 matched, 1 needs a person', v:'ehr', flash:2},
+    {k:'Filing documents and holding slots', d:'in the EHR, where staff expect them', v:'ehr'},
+    {k:'Drafting status updates', d:'back to the network', v:'upd', fill:true}
+  ],
+  answer:[
+    '<p>Two referrals are in the EHR with documents filed and slots held. Lee S. matches two charts, so I didn’t guess. It’s on your list.</p>',
+    '<p>I drafted status updates so the referring offices see where each patient stands without calling.</p>'
+  ],
+  approve:{ title:'Send 3 status updates to the network?', lines:['Ana R. and Thomas G.: accepted and scheduled','Lee S.: received, under review','Nothing re-keyed by staff'], btn:'Approve and send' },
+  result:[['ok','Network updated'],['ok','2 referrals scheduled'],['wt','1 chart match for Riley']],
+  after:['<p class="muted">I’ll check the network every 15 minutes and keep both systems in step. When Riley picks the right chart for Lee S., I’ll finish that one.</p>'],
+  caps:['Referrals arrive on the network platform','The agent files each one in the practice’s own EHR','A chart it can’t match goes to a person','Riley approves; the network sees every status'],
+  len:36
+});
+
+</script></body></html>

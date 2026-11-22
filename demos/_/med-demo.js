@@ -65,6 +65,11 @@
       ['Phone Agent','Patient callbacks','20m',G('#3FA59A','#0F5C57')],
       ['Prior Auth Agent','Surgery auths','1h',G('#5B7BD6','#1F2E6B')],
       ['Scheduling Agent','Clinic and OR','3h',G('#E87A9A','#9C3456')]]},
+    screen:{name:'Northline Screening', me:['TR','Taylor Reed','QA Lead'], sample:'Fictional screening company · sample data', agents:[
+      ['QA Review Agent','Completed reports · today','now',G('#3FA59A','#0F5C57')],
+      ['Order Agent','New orders from client portals','5m',G('#5B7BD6','#1F2E6B')],
+      ['Court Records Agent','County searches','20m',G('#E0A35E','#8A5B0B')],
+      ['Verification Agent','Employment and education','1h',G('#8C9BE8','#3A3F8F')]]},
     lab:{name:'Harbor Regional · AI Lab', me:['DC','Dr. Dana Cole','Chief Medical Information Officer'], sample:'Fictional hospital · sample data', agents:[
       ['Lab Assistant','Knee MRI model · run 7','now',G('#3FA59A','#0F5C57')],
       ['De-identification','Imaging archive pull','2h',G('#8C9BE8','#3A3F8F')],

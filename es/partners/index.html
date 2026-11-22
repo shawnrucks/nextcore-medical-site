@@ -913,6 +913,8 @@ footer .wm{font-size:18px;color:var(--ink)}
 .mh{padding:clamp(28px,4vw,56px) 0 clamp(40px,5vw,72px)}
 .mh-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1560px;margin:0 auto;padding:0 var(--gut)}
 .mh-h1{font-size:clamp(44px,5vw,84px);letter-spacing:-.065em;line-height:.92;margin:18px 0 0}
+h2 .sv{display:inline-block;line-height:1.06;margin-top:.14em}
+.st-h1 .sv{margin-top:.16em}
 .mh-h1 span{display:block}.mh-h1 .sv{color:var(--grey);font-size:.62em;line-height:1.05;margin-top:.12em}
 .anim .mh-h1 > span{animation:rise 1.1s var(--ease) both}.anim .mh-h1 > span:nth-child(2){animation-delay:.14s}
 .mh-lede{font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:#3F4441;max-width:44ch;margin:20px 0 0}
@@ -1292,23 +1294,17 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
   </div>
 </header>
 <main id="top">
-<section class="n-hero">
+<section class="stage-hero">
   <div class="wrap">
-    <div class="mono crumb"><a href="/es/">Nextcore Medical</a> · Socios</div>
-    <div class="n-hero-grid" style="margin-top:clamp(20px,3vw,36px)">
-      <div>
-        <h1><span>Asóciese con nosotros.</span><span class="sv">Su plataforma los conecta. Nuestros agentes hacen el trabajo por dentro.</span></h1>
-        <p class="lede" data-r style="margin-top:32px;color:var(--ink);font-weight:500">Para redes de remisión y coordinación de la atención, plataformas de TI en salud, empresas de facturación y ciclo de ingresos, MSO y consultores. Su plataforma conecta organizaciones. Dentro de cada una, el personal todavía vuelve a teclear, envía faxes y hace clic para mantener cada sistema sincronizado. Nuestros agentes se encargan de ese trabajo, dentro de los propios sistemas de cada organización.</p>
-        <div class="e-ctas" data-r="2">
-          <a class="pill" href="#fit">Dónde encajan los agentes <span class="arr">↓</span></a> <a class="pill ghost" href="#contact">Hable con nosotros</a>
-        </div>
-      </div>
-      <div class="stack" data-r="2" aria-hidden="true">
-        <div class="sc sc1"><span class="chip">Última milla</span><b>Dentro de los sistemas de cada miembro</b><span class="s">EHR, portales, teléfonos y fax</span></div>
-        <div class="sc sc2"><span class="chip">Accesos propios</span><b>Cada agente inicia sesión como sí mismo</b><span class="s">Acceso mínimo</span></div>
-        <div class="sc sc3"><span class="chip">Registrado</span><b>Cada acción</b><span class="s">Para usted y sus miembros</span></div>
-      </div>
-    </div>
+    <div class="mono crumb" style="text-align:center"><a href="/es/">Nextcore Medical</a> · Socios</div>
+    <h1 class="st-h1"><span>Asóciese con nosotros.</span><span class="sv">Su plataforma los conecta. Nuestros agentes hacen el trabajo por dentro.</span></h1>
+    <p class="st-lede" data-r>Para redes de remisión y coordinación de la atención, plataformas de TI en salud, empresas de facturación y ciclo de ingresos, MSO y consultores. Su plataforma conecta organizaciones. Dentro de cada una, el personal todavía vuelve a teclear, envía faxes y hace clic para mantener cada sistema sincronizado. Nuestros agentes se encargan de ese trabajo, dentro de los propios sistemas de cada organización.</p>
+    <div class="st-ctas" data-r="2"><a class="pill" href="#fit">Dónde encajan los agentes <span class="arr">↓</span></a><a class="pill ghost" href="#contact">Hable con nosotros</a></div>
+  </div>
+  <div class="stagex" data-r="2">
+    <div class="stage-glow" aria-hidden="true"></div>
+    <div class="stage-frame" style="background:#F6F5F1 url(/es/demos/partner-sync/poster.png) center/cover"><iframe src="/es/demos/partner-sync/" title="Demo de NextOS: Red de referidos sincronizada con el EHR de una consulta (ficticio, datos de muestra)"></iframe></div>
+    <p class="stage-cap mono"><span class="htag setup">Configurado con usted</span><span>Red y consulta ficticias · datos de muestra</span></p>
   </div>
 </section>
 <section id="fit">
@@ -1341,6 +1337,24 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
         <h3>Pagos registrados y conciliados con el depósito.</h3>
         <p>Se leen las remesas, se concilian con pacientes y reclamos, y se preparan para registrarse. Las excepciones pasan a una persona y nada se registra hasta que se aprueba.</p>
         <ul><li>Cualquier aseguradora, cualquier formato</li><li>Conciliado con el depósito bancario</li><li>Se registra después de la aprobación</li></ul>
+      </div>
+    </article>
+    <article class="fz rev" data-r>
+      <div class="fz-card t2"><div class="fz-win" style="background:#F6F5F1 url(/es/demos/patient-calls/poster-f.png) center/cover"><iframe src="/es/demos/patient-calls/?focus=1" title="Demo de NextOS: Agentes telefónicos" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">04 · Agentes telefónicos · <span class="htag setup">Configurado con usted</span></span>
+        <h3>Las llamadas para las que nadie tiene tiempo.</h3>
+        <p>Los agentes llaman a los pacientes para confirmar citas, recabar lo que falta y ofrecer horarios libres, y llaman a las aseguradoras para revisar un reclamo. Cada llamada se graba y se resume.</p>
+        <ul><li>Llamadas en nombre de la consulta</li><li>Pasa la llamada a una persona si se pide</li><li>Cada llamada grabada</li></ul>
+      </div>
+    </article>
+    <article class="fz" data-r>
+      <div class="fz-card t1"><div class="fz-win" style="background:#F6F5F1 url(/es/demos/logins/poster-f.png) center/cover"><iframe src="/es/demos/logins/?focus=1" title="Demo de NextOS: Accesos propios" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">05 · Accesos propios · <span class="htag live">En funcionamiento en NextOS</span></span>
+        <h3>Dentro de cada miembro, como sí mismo.</h3>
+        <p>En cada organización miembro, el agente inicia sesión con su propio acceso y navegador privado, solo con el acceso que su trabajo requiere.</p>
+        <ul><li>Sin contraseñas compartidas</li><li>Acceso mínimo por miembro</li><li>Cada inicio de sesión, en el registro</li></ul>
       </div>
     </article>
     </div>

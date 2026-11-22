@@ -913,6 +913,8 @@ footer .wm{font-size:18px;color:var(--ink)}
 .mh{padding:clamp(28px,4vw,56px) 0 clamp(40px,5vw,72px)}
 .mh-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1560px;margin:0 auto;padding:0 var(--gut)}
 .mh-h1{font-size:clamp(44px,5vw,84px);letter-spacing:-.065em;line-height:.92;margin:18px 0 0}
+h2 .sv{display:inline-block;line-height:1.06;margin-top:.14em}
+.st-h1 .sv{margin-top:.16em}
 .mh-h1 span{display:block}.mh-h1 .sv{color:var(--grey);font-size:.62em;line-height:1.05;margin-top:.12em}
 .anim .mh-h1 > span{animation:rise 1.1s var(--ease) both}.anim .mh-h1 > span:nth-child(2){animation-delay:.14s}
 .mh-lede{font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:#3F4441;max-width:44ch;margin:20px 0 0}
@@ -1292,25 +1294,17 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
   </div>
 </header>
 <main id="top">
-<section class="n-hero">
+<section class="stage-hero">
   <div class="wrap">
-    <div class="mono crumb"><a href="/">Nextcore Medical</a> · Proof</div>
-    <div class="n-hero-grid" style="margin-top:clamp(20px,3vw,36px)">
-      <div>
-        <h1><span>Proven in production.</span><span class="sv">On our own company first.</span></h1>
-        <p class="lede" data-r style="margin-top:32px;color:var(--ink);font-weight:500">Before we offered NextOS to anyone in medicine, we put AI agents to work at our sister company, deverus. It runs a background screening platform that handles Social Security numbers, birth dates and criminal records. Different industry, the same kind of data to protect, and the same rule: a person approves every step.</p>
-        <div class="e-ctas" data-r="2">
-          <a class="pill" href="#numbers">See the numbers <span class="arr">↓</span></a>
-          <a class="pill ghost" href="#contact">Talk to us</a>
-        </div>
-      </div>
-      <div class="stack" data-r="2" aria-hidden="true">
-        <div class="sc sc1"><span class="chip">8 months</span><b>Running every day</b><span class="s">For deverus customers</span></div>
-        <div class="sc sc2"><span class="chip">100+</span><b>Automations live</b><span class="s">Across about 24 environments</span></div>
-        <div class="sc sc3"><span class="chip">181</span><b>Releases in one week</b><span class="s">Each approved by a person</span></div>
-        <div class="sc sc4"><span class="chip wait">Supervised</span><b>Payment posting in healthcare</b><span class="s">About 250 EOBs a day</span></div>
-      </div>
-    </div>
+    <div class="mono crumb" style="text-align:center"><a href="/">Nextcore Medical</a> · Proof</div>
+    <h1 class="st-h1"><span>Proven in production.</span><span class="sv">On our own company first.</span></h1>
+    <p class="st-lede" data-r>Before we offered NextOS to anyone in medicine, we put AI agents to work at our sister company, deverus. It runs a background screening platform that handles Social Security numbers, birth dates and criminal records. Different industry, the same kind of data to protect, and the same rule: a person approves every step.</p>
+    <div class="st-ctas" data-r="2"><a class="pill" href="#numbers">See the numbers <span class="arr">↓</span></a><a class="pill ghost" href="#contact">Talk to us</a></div>
+  </div>
+  <div class="stagex" data-r="2">
+    <div class="stage-glow" aria-hidden="true"></div>
+    <div class="stage-frame" style="background:#F6F5F1 url(/demos/payment-posting/poster.png) center/cover"><iframe src="/demos/payment-posting/" title="NextOS demo: Insurance payment posting (fictional, sample data)"></iframe></div>
+    <p class="stage-cap mono"><span class="htag supervised">In supervised testing</span><span>Fictional surgery center · sample data</span></p>
   </div>
 </section>
 <div id="numbers"></div><section class="" style="padding-top:0">
@@ -1341,6 +1335,50 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
         <h3>Every EOB, in every format.</h3>
         <p>A healthcare client receives about 250 explanations of benefits a day from many payers, each in its own layout. Agents read each one, find the patient and the claim, check the amounts and prepare the posting to QuickBooks. Anything that doesn't match goes to a person.</p>
         <ul><li>PDFs, portal downloads and scans</li><li>Exceptions go to a person, never guessed</li><li>Posted to the books only after approval</li><li>Every EOB and every match on the record</li></ul>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+<section id="deverus">
+  <div class="wrap">
+    <div class="kicker mono" data-r><b>At deverus</b>Live in NextOS</div>
+    <h2 data-r="2">What runs there today.<br><span class="sv">Shown on fictional companies.</span></h2>
+    <div class="fzs">
+    <article class="fz" data-r>
+      <div class="fz-card t1"><div class="fz-win" style="background:#F6F5F1 url(/demos/screening-qa/poster-f.png) center/cover"><iframe src="/demos/screening-qa/?focus=1" title="NextOS demo: Report quality review" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">01 · Report quality review · <span class="htag live">Live in NextOS</span></span>
+        <h3>Every report checked before it goes out.</h3>
+        <p>deverus Workflow AS runs quality review on completed background checks. In its first 45 days it handled more than 5,500 orders and reviews, and gave the team back about 50 hours of QA work a week. A report that doesn't pass is held for a person.</p>
+        <ul><li>The same locked checklist on every report</li><li>Mismatches held, never guessed</li><li>A person approves the release</li></ul>
+      </div>
+    </article>
+    <article class="fz rev" data-r>
+      <div class="fz-card t2"><div class="fz-win" style="background:#F6F5F1 url(/demos/needs-attention/poster-f.png) center/cover"><iframe src="/demos/needs-attention/?focus=1" title="NextOS demo: Needs attention" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">02 · Needs attention · <span class="htag live">Live in NextOS</span></span>
+        <h3>Only the exceptions reach people.</h3>
+        <p>Agents work the routine orders. What they can't finish lands on one list, with the reason and the owner, so staff spend their day on the hard cases.</p>
+        <ul><li>One list for every agent</li><li>The reason on every item</li><li>Cleared by the person who owns it</li></ul>
+      </div>
+    </article>
+    <article class="fz" data-r>
+      <div class="fz-card t4"><div class="fz-win" style="background:#F6F5F1 url(/demos/take-control/poster-f.png) center/cover"><iframe src="/demos/take-control/?focus=1" title="NextOS demo: Take control" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">03 · Take control · <span class="htag live">Live in NextOS</span></span>
+        <h3>Watch live. Take the wheel.</h3>
+        <p>Each agent works on its own computer. Staff watch its screen, take over when a site changes, and hand it back. The agent waits, then finishes.</p>
+        <ul><li>Live view of every agent</li><li>Take over in one click</li><li>Hand back and it finishes</li></ul>
+      </div>
+    </article>
+    <article class="fz rev" data-r>
+      <div class="fz-card t3"><div class="fz-win" style="background:#F6F5F1 url(/demos/routines/poster-f.png) center/cover"><iframe src="/demos/routines/?focus=1" title="NextOS demo: Locked routines" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">04 · Locked routines · <span class="htag live">Live in NextOS</span></span>
+        <h3>Taught once, run the same way.</h3>
+        <p>Staff teach a routine in chat. It's reviewed and locked before it runs, and changes need the owner's approval.</p>
+        <ul><li>Taught in plain language</li><li>Locked before the first run</li><li>Every version kept</li></ul>
       </div>
     </article>
     </div>

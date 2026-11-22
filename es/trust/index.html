@@ -927,6 +927,8 @@ footer .wm{font-size:18px;color:var(--ink)}
 .mh{padding:clamp(28px,4vw,56px) 0 clamp(40px,5vw,72px)}
 .mh-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1560px;margin:0 auto;padding:0 var(--gut)}
 .mh-h1{font-size:clamp(44px,5vw,84px);letter-spacing:-.065em;line-height:.92;margin:18px 0 0}
+h2 .sv{display:inline-block;line-height:1.06;margin-top:.14em}
+.st-h1 .sv{margin-top:.16em}
 .mh-h1 span{display:block}.mh-h1 .sv{color:var(--grey);font-size:.62em;line-height:1.05;margin-top:.12em}
 .anim .mh-h1 > span{animation:rise 1.1s var(--ease) both}.anim .mh-h1 > span:nth-child(2){animation-delay:.14s}
 .mh-lede{font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:#3F4441;max-width:44ch;margin:20px 0 0}
@@ -1306,23 +1308,51 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
   </div>
 </header>
 <main id="top">
-<section class="n-hero">
+<section class="stage-hero">
   <div class="wrap">
-    <div class="mono crumb"><a href="/es/">Nextcore Medical</a> · Confianza y fuentes</div>
-    <div class="n-hero-grid" style="margin-top:clamp(20px,3vw,36px)">
-      <div>
-        <h1><span>Confianza.</span><span class="sv">Lo que prometemos y de dónde salen nuestras cifras.</span></h1>
-        <p class="lede" data-r style="margin-top:32px;color:var(--ink);font-weight:500">Los datos de pacientes merecen respuestas claras. Así es como NextOS y la IA para resonancia los manejan, cómo identificamos lo que está en vivo y la fuente de cada cifra de este sitio.</p>
-        <div class="e-ctas" data-r="2">
-          <a class="pill" href="#guards">Lea las salvaguardas <span class="arr">↓</span></a> <a class="pill ghost" href="#contact">Hable con nosotros</a>
-        </div>
+    <div class="mono crumb" style="text-align:center"><a href="/es/">Nextcore Medical</a> · Confianza y fuentes</div>
+    <h1 class="st-h1"><span>Confianza.</span><span class="sv">Lo que prometemos y de dónde salen nuestras cifras.</span></h1>
+    <p class="st-lede" data-r>Los datos de pacientes merecen respuestas claras. Así es como NextOS y la IA para resonancia los manejan, cómo identificamos lo que está en vivo y la fuente de cada cifra de este sitio.</p>
+    <div class="st-ctas" data-r="2"><a class="pill" href="#guards">Lea las salvaguardas <span class="arr">↓</span></a><a class="pill ghost" href="#contact">Hable con nosotros</a></div>
+  </div>
+  <div class="stagex" data-r="2">
+    <div class="stage-glow" aria-hidden="true"></div>
+    <div class="stage-frame" style="background:#F6F5F1 url(/es/demos/audit/poster.png) center/cover"><iframe src="/es/demos/audit/" title="Demo de NextOS: Cada acción registrada (ficticio, datos de muestra)"></iframe></div>
+    <p class="stage-cap mono"><span class="htag live">En vivo en NextOS</span><span>Centro quirúrgico ficticio · datos de muestra</span></p>
+  </div>
+</section>
+<section id="check">
+  <div class="wrap">
+    <div class="kicker mono" data-r><b>Lo que usted puede comprobar</b>En funcionamiento en NextOS hoy</div>
+    <h2 data-r="2">No nos crea a nosotros.<br><span class="sv">Revise el registro.</span></h2>
+    <div class="fzs">
+    <article class="fz" data-r>
+      <div class="fz-card t1"><div class="fz-win" style="background:#F6F5F1 url(/es/demos/audit/poster-f.png) center/cover"><iframe src="/es/demos/audit/?focus=1" title="Demo de NextOS: Cada acción registrada" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">01 · Cada acción registrada · <span class="htag live">En funcionamiento en NextOS</span></span>
+        <h3>Quién, qué, dónde y por qué.</h3>
+        <p>Cada consulta, inicio de sesión, llamada, aprobación y rechazo se registra con el agente o la persona que lo hizo. Búsquelo, fíltrelo y expórtelo para su propia revisión.</p>
+        <ul><li>Agentes y personas en el mismo registro</li><li>También se registran los rechazos</li><li>Listo para su revisión de seguridad</li></ul>
       </div>
-      <div class="stack" data-r="2" aria-hidden="true">
-        <div class="sc sc1"><span class="chip">Aislado</span><b>Su propio entorno privado</b><span class="s">Dentro de un perímetro que usted define</span></div>
-        <div class="sc sc2"><span class="chip">Registrado</span><b>Cada acción</b><span class="s">Quién, qué, dónde y por qué</span></div>
-        <div class="sc sc3"><span class="chip">Aprobado</span><b>Cada paso que sale del edificio</b><span class="s">Por la persona responsable</span></div>
-        <div class="sc sc4"><span class="chip wait">Investigación</span><b>IA para resonancia y Laboratorio de IA</b><span class="s">Sin autorización de la FDA · no es para diagnóstico</span></div>
+    </article>
+    <article class="fz rev" data-r>
+      <div class="fz-card t2"><div class="fz-win" style="background:#F6F5F1 url(/es/demos/logins/poster-f.png) center/cover"><iframe src="/es/demos/logins/?focus=1" title="Demo de NextOS: Accesos propios" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">02 · Accesos propios · <span class="htag live">En funcionamiento en NextOS</span></span>
+        <h3>Sin contraseñas compartidas.</h3>
+        <p>Cada agente inicia sesión como sí mismo, solo con el acceso que su trabajo requiere, en su propio navegador privado. Desactívelo y se detiene al instante.</p>
+        <ul><li>Acceso mínimo, por agente</li><li>Códigos resueltos, o pasados a una persona</li><li>Cada inicio de sesión, en el registro</li></ul>
       </div>
+    </article>
+    <article class="fz" data-r>
+      <div class="fz-card t4"><div class="fz-win" style="background:#F6F5F1 url(/es/demos/routines/poster-f.png) center/cover"><iframe src="/es/demos/routines/?focus=1" title="Demo de NextOS: Rutinas bloqueadas" loading="lazy"></iframe></div></div>
+      <div class="fz-text">
+        <span class="mono fz-k">03 · Rutinas bloqueadas · <span class="htag live">En funcionamiento en NextOS</span></span>
+        <h3>Los mismos pasos, siempre.</h3>
+        <p>Las rutinas se enseñan por chat, se revisan y se bloquean antes de ejecutarse. Un cambio requiere la aprobación del responsable, y se conserva cada versión.</p>
+        <ul><li>Enseñada en lenguaje sencillo</li><li>Bloqueada antes de la primera ejecución</li><li>Cambios aprobados por el responsable</li></ul>
+      </div>
+    </article>
     </div>
   </div>
 </section>

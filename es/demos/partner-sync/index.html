@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sincronización de la red de referidos · demo de Nextcore Medical</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../_/shell.css"><link rel="stylesheet" href="../_/med-demo.css"></head><body>
+<div class="fit" id="fit"><div class="app"><aside class="side" id="side"></aside><section class="main"></section></div></div>
+<script src="../_/shell.js"></script><script src="../_/med-demo.js"></script>
+<script>
+// title: Referral network sync
+NX.agentDemo({
+  ws:'cedar', agent:'Agente de referidos', topSub:'Referidos de la red · sincronizados', tag:'Se configura con usted', badge:1,
+  q:'Sincronice los referidos de esta mañana de la red Bayline con nuestro EHR.',
+  portal:{ name:'Bayline Care Network', url:'app.baylinenetwork.example/referrals', nav:['Red','EHR','Actualizar'], views:{
+    net:{ type:'table', site:'Bayline Care Network', nav:'Red', url:'app.baylinenetwork.example/referrals/inbound', title:'Referidos entrantes · Cedar Orthopedic', sub:'plataforma de red de referidos',
+      cols:['SENT','FROM','PATIENT','STATUS'], w:'.8fr 1.6fr 1fr 1fr',
+      rows:[['7:58 AM','Pine Clinic · Dra. Kim','Ana R.','[wt]Enviado'],['7:31 AM','Bayside Family Medicine','Thomas G.','[wt]Enviado'],['7:05 AM','Northpoint Urgent Care','Lee S.','[wt]Enviado']], hl:[0,1,2] },
+    ehr:{ type:'table', site:'EHR de Cedar', nav:'EHR', url:'ehr.cedarortho.example/referrals/new', title:'Referidos nuevos · EHR de Cedar', sub:'conciliados por nombre, fecha de nacimiento y seguro',
+      cols:['PATIENT','MATCH','DOCUMENTS','APPOINTMENT'], w:'1fr 1fr 1fr 1.2fr',
+      rows:[['Ana R.','[ok]Expediente existente','[ok]Archivado','[ok]24 nov · 9:15'],['Thomas G.','[ok]Expediente nuevo','[ok]Archivado','[ok]21 nov · 10:30'],['Lee S.','[no]Coinciden dos expedientes','[wt]Retenido','[wt]Necesita a una persona']], okr:[0,1], hl:[2] },
+    upd:{ type:'form', site:'Bayline Care Network', nav:'Actualizar', url:'app.baylinenetwork.example/referrals/status', title:'Estado de vuelta a la red', sub:'Borrador · no enviado',
+      fields:[['Ana R.','Aceptado · agendado 24 nov'],['Thomas G.','Aceptado · agendado 21 nov'],['Lee S.','Recibido · en revisión'],['Actualizado por','Agente de referidos de Cedar Orthopedic']], btns:['Enviar actualizaciones','Guardar borrador'] }
+  }},
+  steps:[
+    {k:'Leyendo la bandeja de la red', d:'3 referidos nuevos desde las 7 AM', v:'net', flash:0},
+    {k:'Buscando a cada paciente en el EHR', d:'2 coinciden, 1 necesita a una persona', v:'ehr', flash:2},
+    {k:'Archivando documentos y reservando horarios', d:'en el EHR, donde el personal los espera', v:'ehr'},
+    {k:'Redactando actualizaciones de estado', d:'de vuelta a la red', v:'upd', fill:true}
+  ],
+  answer:[
+    '<p>Dos referidos están en el EHR con los documentos archivados y los horarios reservados. Lee S. coincide con dos expedientes, así que no adiviné. Está en su lista.</p>',
+    '<p>Preparé actualizaciones de estado para que los consultorios que refieren vean cómo va cada paciente sin llamar.</p>'
+  ],
+  approve:{ title:'¿Enviar 3 actualizaciones de estado a la red?', lines:['Ana R. y Thomas G.: aceptados y agendados','Lee S.: recibido, en revisión','Nada vuelto a teclear por el personal'], btn:'Aprobar y enviar' },
+  result:[['ok','Red actualizada'],['ok','2 referidos agendados'],['wt','1 coincidencia de expediente para Riley']],
+  after:['<p class="muted">Revisaré la red cada 15 minutos y mantendré ambos sistemas al día. Cuando Riley elija el expediente correcto de Lee S., terminaré ese.</p>'],
+  caps:['Los referidos llegan a la plataforma de la red','El agente archiva cada uno en el propio EHR de la consulta','Un expediente que no puede conciliar va a una persona','Riley aprueba; la red ve cada estado'],
+  len:36
+});
+
+</script></body></html>

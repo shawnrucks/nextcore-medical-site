@@ -1,0 +1,38 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión de calidad de verificaciones de antecedentes · demo de Nextcore Medical</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../_/shell.css"><link rel="stylesheet" href="../_/med-demo.css"></head><body>
+<div class="fit" id="fit"><div class="app"><aside class="side" id="side"></aside><section class="main"></section></div></div>
+<script src="../_/shell.js"></script><script src="../_/med-demo.js"></script>
+<script>
+// title: Background check quality review
+NX.agentDemo({
+  ws:'screen', agent:'Agente de revisión de calidad', topSub:'Informes terminados · hoy', tag:'En vivo en NextOS', badge:3,
+  q:'Haga la revisión de calidad de hoy de los informes terminados.',
+  portal:{ name:'Plataforma de verificación', url:'platform.northline.example/qa/queue', nav:['Cola','Informe','Orden'], views:{
+    q:{ type:'table', nav:'Cola', url:'platform.northline.example/qa/queue', title:'Informes terminados · listos para revisión', sub:'today',
+      cols:['ORDER','CLIENT','SEARCHES','STATUS'], w:'.9fr 1.4fr .8fr 1fr',
+      rows:[['NL-40218','Ridgeway Staffing','6','[ok]Aprobado'],['NL-40219','Ridgeway Staffing','4','[ok]Aprobado'],['NL-40221','Harborview Logistics','7','[wt]Revisando'],['NL-40224','Pine Valley Schools','5','[ok]Aprobado']], hl:[2] },
+    rep:{ type:'doc', nav:'Informe', url:'platform.northline.example/orders/NL-40221/report', title:'Informe · NL-40221', sub:'búsqueda penal en el condado',
+      html:'<b>Solicitante:</b> Jordan M. · nacimiento 04/12/1991<br><b>Búsqueda en el condado:</b> Lake County · 1 registro encontrado<br><b>Registro:</b> Jordan M. · <mark>nacimiento 04/21/1991</mark> · delito menor, 2016<br><b>Identificadores en la orden:</b> nombre y fecha de nacimiento · <mark>las fechas de nacimiento no coinciden</mark>' },
+    ord:{ type:'table', nav:'Orden', url:'platform.northline.example/orders/NL-40221', title:'Reglas de la orden · Harborview Logistics', sub:'lo que un informe necesita antes de salir',
+      cols:['CHECK','RESULT'], w:'2fr 1fr',
+      rows:[['Todas las búsquedas respondieron','[ok]Sí'],['El registro coincide en dos identificadores','[no]No'],['Avisos obligatorios adjuntos','[ok]Sí'],['Reglas de informe del cliente aplicadas','[ok]Sí']], hl:[1] }
+  }},
+  steps:[
+    {k:'Abriendo la cola de revisión', d:'142 informes terminados hoy', v:'q'},
+    {k:'Revisando cada informe contra su orden', d:'la misma lista bloqueada siempre', v:'rep'},
+    {k:'Un registro no coincide', d:'las fechas de nacimiento difieren en NL-40221', v:'ord', flash:1},
+    {k:'Reteniéndolo para una persona', d:'nada sale por suposición', v:'q', flash:2}
+  ],
+  answer:[
+    '<p>Revisé 142 informes terminados. 139 pasaron todas las verificaciones y están listos para entregarse. 3 quedan retenidos para una persona, incluido NL-40221, donde la fecha de nacimiento del registro no coincide con la del solicitante.</p>'
+  ],
+  approve:{ title:'¿Entregar 139 informes a los clientes?', lines:['139 informes pasaron todas las verificaciones','3 retenidos para Taylor, con el motivo de cada uno','Cada verificación en el registro'], btn:'Aprobar y entregar' },
+  result:[['ok','Entregados a clientes: 139'],['wt','3 retenidos para Taylor'],['bl','Lista de verificación versión 12 · bloqueada']],
+  after:['<p class="muted">La lista de verificación es una rutina bloqueada, enseñada por chat y aprobada antes de ejecutarse. Se ejecuta igual en cada informe, y cualquier cambio requiere la firma de Taylor.</p>'],
+  caps:['El agente abre los informes terminados de hoy','Aplica la misma lista bloqueada a cada uno','Una discrepancia se retiene, nunca se adivina','Taylor aprueba la entrega; cada verificación queda registrada'],
+  len:34
+});
+
+</script></body></html>
