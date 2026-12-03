@@ -1,14 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI lab with your hospital · Nextcore Medical demo</title><meta name="robots" content="noindex">
+<title>Nextcore Labs with your hospital · Nextcore Medical demo</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../_/shell.css"><link rel="stylesheet" href="../_/med-demo.css"></head><body>
 <div class="fit" id="fit"><div class="app"><aside class="side" id="side"></aside><section class="main"></section></div></div>
 <script src="../_/shell.js"></script><script src="../_/med-demo.js"></script>
 <script>
-// title: AI lab with your hospital
+// title: Nextcore Labs with your hospital
 NX.labDemo({
   ws:'lab', agent:'Lab Assistant', topSub:'Knee MRI model · run 7', tag:'Research program', badge:1, acts:['Data use agreement','Review board'],
-  kpis:[['Studies in the private cell','12,480','de-identified · never leave'],['Labeled by your clinicians','3,214','2 readers per study'],['Agreement with reference','0.91','sample number · run 7'],['Core weights & playbook','Nextcore + You','100% Nextcore weights · your playbook']],
+  kpis:[['Studies in the private cell','12,480','de-identified · never leave'],['Labeled by your clinicians','3,214','2 readers per study'],['Blind reader agreement','0.91','two-reader blind consensus · run 7'],['Core weights & playbook','Nextcore + You','100% Nextcore weights · your playbook']],
   pipeTitle:'Run 7 · knee MRI, meniscus findings',
   pipe:[['Pull studies from the imaging archive','12,480'],['Remove names, dates and IDs','checked twice'],['Surgeons and radiologists label in the queue','3,214 done'],['Train in the hospital’s private cell','run 7'],['Validate against your clinicians\' reads','held-out set'],['Report to the review board','draft']],
   chartTitle:'Agreement with your clinicians, by run (sample)',

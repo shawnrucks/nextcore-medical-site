@@ -70,7 +70,7 @@
       ['Agente de órdenes','Órdenes nuevas de los portales de clientes','5m',G('#5B7BD6','#1F2E6B')],
       ['Agente de registros judiciales','Búsquedas por condado','20m',G('#E0A35E','#8A5B0B')],
       ['Agente de verificación','Empleo y estudios','1h',G('#8C9BE8','#3A3F8F')]]},
-    lab:{name:'Harbor Regional · Laboratorio de IA', me:['DC','Dr. Dana Cole','Director médico de informática'], sample:'Hospital ficticio · datos de muestra', agents:[
+    lab:{name:'Harbor Regional · Nextcore Labs', me:['DC','Dr. Dana Cole','Director médico de informática'], sample:'Hospital ficticio · datos de muestra', agents:[
       ['Asistente del laboratorio','Modelo de resonancia de rodilla · entrenamiento 7','now',G('#3FA59A','#0F5C57')],
       ['Desidentificación','Extracción del archivo de imágenes','2h',G('#8C9BE8','#3A3F8F')],
       ['Cola de etiquetado','Revisión clínica','5h',G('#E0A35E','#8A5B0B')]]}

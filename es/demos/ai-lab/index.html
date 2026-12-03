@@ -1,14 +1,14 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laboratorio de IA con su hospital · demo de Nextcore Medical</title><meta name="robots" content="noindex">
+<title>Nextcore Labs con su hospital · Demo de Nextcore Medical</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../_/shell.css"><link rel="stylesheet" href="../_/med-demo.css"></head><body>
 <div class="fit" id="fit"><div class="app"><aside class="side" id="side"></aside><section class="main"></section></div></div>
 <script src="../_/shell.js"></script><script src="../_/med-demo.js"></script>
 <script>
-// title: AI lab with your hospital
+// title: Nextcore Labs with your hospital
 NX.labDemo({
   ws:'lab', agent:'Asistente del laboratorio', topSub:'Modelo de resonancia de rodilla · entrenamiento 7', tag:'Programa de investigación', badge:1, acts:['Acuerdo de uso de datos','Comité de revisión'],
-  kpis:[['Estudios en la celda privada','12,480','desidentificados · nunca salen'],['Etiquetados por sus clínicos','3,214','2 lectores por estudio'],['Concordancia con la referencia','0.91','número de muestra · entrenamiento 7'],['Pesos base y guía','Nextcore + Usted','100% pesos de Nextcore · su guía']],
+  kpis:[['Estudios en la celda privada','12,480','desidentificados · nunca salen'],['Etiquetados por sus clínicos','3,214','2 lectores por estudio'],['Acuerdo entre lectores a ciegas','0.91','consenso a ciegas de dos lectores · corrida 7'],['Pesos base y guía','Nextcore + Usted','100% pesos de Nextcore · su guía']],
   pipeTitle:'Entrenamiento 7 · resonancia de rodilla, hallazgos de menisco',
   pipe:[['Extraer estudios del archivo de imágenes','12,480'],['Eliminar nombres, fechas e identificadores','checked twice'],['Cirujanos y radiólogos etiquetan en la cola','3,214 done'],['Entrenar en la celda privada del hospital','entrenamiento 7'],['Validar contra las lecturas de sus clínicos','held-out set'],['Informe al comité de revisión','draft']],
   chartTitle:'Concordancia con sus clínicos, por corrida (muestra)',
