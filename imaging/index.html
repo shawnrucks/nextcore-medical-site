@@ -912,8 +912,13 @@ footer .wm{font-size:18px;color:var(--ink)}
 .cmp3 td.ai{color:var(--ink);background:#F7F8F6;font-weight:500}
 </style><style>
 /* Nextcore Medical additions. Site tokens only. */
-.nav ul{gap:clamp(14px,1.6vw,26px)}
-@media (max-width:1180px){.nav ul li:nth-child(n+3):nth-child(-n+6){display:none}}
+.nav .wrap{max-width:1440px;gap:clamp(12px,1.5vw,22px)}
+.nav .wm,.nav ul a,.nav .pill{white-space:nowrap;flex-shrink:0}
+.nav ul{gap:clamp(12px,1.35vw,22px);flex-wrap:nowrap;align-items:center;flex-shrink:0}
+.nav ul li{flex:none}
+@media (max-width:1360px){.nav ul li:nth-child(n+3):nth-child(-n+6){display:none}}
+@media (max-width:1020px){.nav ul{display:none}}
+@media (max-width:640px){.nav .wrap{gap:8px;height:64px;padding-inline:16px}.nav .wm{font-size:clamp(16px,4.5vw,20px)}.nav .pill{padding:9px 13px;font-size:13px}}
 .htag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 11px;white-space:nowrap;vertical-align:middle}
 .htag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .htag.live,.htag.supervised{background:#E3F1E8;color:#1F6B43}
@@ -1284,8 +1289,8 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
 .langsw a,.langsw span{padding:6px 8px;border-radius:999px;color:var(--grey,#62655f);text-decoration:none}
 .langsw [aria-current]{background:var(--ink,#0e0f0e);color:var(--paper,#f4f4f1)}
 .langsw a:hover{color:var(--ink,#0e0f0e)}
-.nav .wrap > .langsw{margin-left:auto;margin-right:-12px}
-@media (max-width:640px){.nav .wrap{gap:12px}.nav .wrap > .langsw{margin-right:-4px}.langsw a,.langsw span{padding:6px 7px}}
+.nav .wrap > .langsw{margin-left:auto;margin-right:-8px}
+@media (max-width:640px){.nav .wrap{gap:8px}.nav .wrap > .langsw{margin-right:0}.langsw{padding:2px;font-size:11px}.langsw a,.langsw span{padding:5px 6px}}
 @media print{.langsw{display:none}}</style><link rel="alternate" hreflang="en" href="https://www.nextcoremedical.com/imaging/">
 <link rel="alternate" hreflang="es" href="https://www.nextcoremedical.com/es/imaging/">
 <link rel="alternate" hreflang="x-default" href="https://www.nextcoremedical.com/imaging/">
