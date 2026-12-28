@@ -387,7 +387,7 @@ html:not(.anim) .mani .lead .w{color:var(--ink)}
 .madlib .go{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:32px}
 .madlib .go small{color:var(--grey);font-size:14px}
 .madlib .done{display:none;font-size:18px;margin-top:20px}
-.madlib.sent .done{display:block}
+.madlib.sent .done{display:block}.madlib input.need-it{border-bottom-color:#B8383C}.madlib .fb-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.madlib .fb-btn{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid #B9B8B1;background:#fff;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}.madlib .fb-btn:hover{border-color:var(--ink)}.madlib .fb-btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:36px 48px;font-size:14px;color:var(--grey)}
@@ -1487,7 +1487,7 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
         <select id="mInd" name="industry" aria-label="Type of organization"><option selected>a hospital</option><option>a surgery center</option><option>a surgical group</option><option>a specialty practice</option><option>an imaging center</option><option>another organization</option></select>.
         Reach me at <input class="i-mail" id="mMail" name="email" type="email" placeholder="email" aria-label="Email" autocomplete="email">.
       </p>
-      <div class="go"><button class="pill" type="submit">Send <span class="arr">→</span></button><small>Opens your email app with this note, addressed to hello@nextcoreai.ai. Please don't include patient information.</small></div>
+      <input type="text" id="mWeb" name="hp_site" tabindex="-1" autocomplete="new-password" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><div class="go"><button class="pill" type="submit">Send <span class="arr">→</span></button><small>Sends straight to hello@nextcoreai.ai (with 1-tap Gmail &amp; copy fallback). Please don't include patient information.</small></div>
       <p class="done" role="status">Thanks. Your email app should open with the note ready to send.</p>
     </form>
   </div>
@@ -1500,7 +1500,7 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
     <div><b class="mono">What it does</b><a href="/work/prior-auth/">Prior authorization</a><a href="/work/phone-agents/">Phone agents</a><a href="/work/scheduling/">Scheduling</a><a href="/work/payment-posting/">Payment posting</a><a href="/see-it-work/">Every demo</a></div>
     <div><b class="mono">Products</b><a href="/platform/">NextOS for medicine</a><a href="/mri-ai/">MRI AI</a><a href="/ai-lab/">Nextcore Labs</a></div>
     <div><b class="mono">Company</b><a href="/about/">About</a><a href="/proof/">Proof</a><a href="/partners/">Partners</a><a href="/trust/">Trust and sources</a></div>
-    <div><b class="mono">Contact</b><span>hello@nextcoreai.ai</span><span>+1 (786) 733-2620</span><a href="https://www.nextcoreai.ai/privacy/">Privacy</a><a href="https://www.nextcoreai.ai/terms/">Terms</a></div>
+    <div><b class="mono">Contact</b><a href="mailto:hello@nextcoreai.ai">hello@nextcoreai.ai</a><a href="tel:+17867332620">+1 (786) 733-2620</a><a href="https://www.nextcoreai.ai/privacy/">Privacy</a><a href="https://www.nextcoreai.ai/terms/">Terms</a></div>
   </div>
   <div class="wrap legal2"><span>© 2026 Nextcore AI Inc. · Miami, Florida</span><span>Every demo uses fictional organizations and sample data</span></div>
 </footer>
@@ -1522,10 +1522,30 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
   var form=document.getElementById('madlib');
   if(form) form.addEventListener('submit',function(e){
     e.preventDefault();
-    var g=function(id){return (document.getElementById(id).value||'').trim()};
-    var body='I need '+(g('mNeed')||'[what we need]')+'.\nI\'m '+(g('mName')||'[name]')+' at '+(g('mCo')||'[company]')+' in '+g('mInd')+'.\nReach me at '+(g('mMail')||'[email]')+'.';
-    location.href='mailto:hello@nextcoreai.ai?subject='+encodeURIComponent((form.dataset.subject||'Nextcore')+': '+(g('mCo')||'new inquiry'))+'&body='+encodeURIComponent(body);
-    form.classList.add('sent');
+    var g=function(id){var el=document.getElementById(id);return el?(el.value||'').trim():''};
+    var mail=document.getElementById('mMail'), btn=form.querySelector('button[type=submit]'), done=form.querySelector('.done');
+    if(btn&&btn.disabled) return;
+    var data={need:g('mNeed')||'a free opportunity scan',name:g('mName'),company:g('mCo'),industry:g('mInd'),email:g('mMail'),page:location.pathname,website:g('mWeb')};
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)){form.classList.remove('sent');if(mail){mail.focus();mail.setAttribute('aria-invalid','true');mail.classList.add('need-it');mail.addEventListener('input',function(){mail.classList.remove('need-it');mail.removeAttribute('aria-invalid');},{once:true});}return;}
+    if(mail){mail.removeAttribute('aria-invalid');mail.classList.remove('need-it');}
+    var subj=(form.dataset.subject||'Nextcore Medical')+': '+(data.company||'new inquiry');
+    var body='I need '+data.need+'.\nI\'m '+(data.name||'[name]')+' at '+(data.company||'[organization]')+' ('+data.industry+').\nReach me at '+data.email+'.';
+    var orig=btn?btn.innerHTML:''; if(btn){btn.disabled=true;btn.textContent='Sending…';}
+    function showFallback(){
+      if(btn){btn.disabled=false;btn.innerHTML=orig;}
+      form.classList.add('sent');
+      if(!done) return;
+      var gmail='https://mail.google.com/mail/?view=cm&fs=1&to=hello@nextcoreai.ai&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+      var mailto='mailto:hello@nextcoreai.ai?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+      done.innerHTML='<span>Send in 1 tap (or copy to send to <strong>hello@nextcoreai.ai</strong>):</span><span class="fb-acts"><a class="fb-btn pri" href="'+gmail+'" target="_blank" rel="noopener">Open in Gmail ↗</a><a class="fb-btn" href="'+mailto+'">Email App</a><button type="button" class="fb-btn" id="mCopyBtn">Copy Note</button><a class="fb-btn" href="tel:+17867332620">Call (786) 733-2620</a></span>';
+      var cb=document.getElementById('mCopyBtn');
+      if(cb) cb.addEventListener('click',function(){var txt='To: hello@nextcoreai.ai\nSubject: '+subj+'\n\n'+body;function ok(){cb.textContent='Copied ✓';}function fail(){try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var c=document.execCommand('copy');document.body.removeChild(ta);if(c){ok();return;}}catch(_){}cb.textContent='Copy failed — email hello@nextcoreai.ai';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fail);}else{fail();}});
+    }
+    var ac=typeof AbortController!=='undefined'?new AbortController():null;
+    var tm=ac?setTimeout(function(){ac.abort()},6500):null;
+    fetch('https://nextcoreai-api.onrender.com/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ac?ac.signal:undefined})
+      .then(function(r){if(tm)clearTimeout(tm);if(!r.ok)throw new Error(r.status);form.classList.add('sent');if(done)done.textContent='Thanks. It\'s in our inbox, and we\'ll be in touch soon.';if(btn)btn.textContent='Sent ✓';})
+      .catch(function(){if(tm)clearTimeout(tm);showFallback();});
   });
 })();
 </script><script>

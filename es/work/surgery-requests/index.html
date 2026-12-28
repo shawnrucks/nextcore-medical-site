@@ -387,7 +387,7 @@ html:not(.anim) .mani .lead .w{color:var(--ink)}
 .madlib .go{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:32px}
 .madlib .go small{color:var(--grey);font-size:14px}
 .madlib .done{display:none;font-size:18px;margin-top:20px}
-.madlib.sent .done{display:block}
+.madlib.sent .done{display:block}.madlib input.need-it{border-bottom-color:#B8383C}.madlib .fb-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.madlib .fb-btn{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid #B9B8B1;background:#fff;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}.madlib .fb-btn:hover{border-color:var(--ink)}.madlib .fb-btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:36px 48px;font-size:14px;color:var(--grey)}
@@ -1408,9 +1408,9 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
       <p>
         Necesito <input class="i-need" id="mNeed" name="need" value="un piloto de revisión de solicitudes de caso" aria-label="Lo que necesita">. Soy <input class="i-name" id="mName" name="name" placeholder="su nombre" aria-label="Su nombre" autocomplete="name">
         de <input class="i-co" id="mCo" name="company" placeholder="organización" aria-label="Organización" autocomplete="organization">,
-        <select id="mInd" name="industry" aria-label="Tipo de organización"><option value="a hospital">un hospital</option><option selected value="a surgery center">un centro quirúrgico</option><option value="a surgical group">un grupo quirúrgico</option><option value="a specialty practice">un consultorio de especialidad</option><option value="an imaging center">un centro de imagenología</option><option value="another organization">otra organización</option></select>. Escríbame a <input class="i-mail" id="mMail" name="email" type="email" placeholder="correo" aria-label="Correo electrónico" autocomplete="email">.
+        <select id="mInd" name="industry" aria-label="Tipo de organización"><option value="un hospital">un hospital</option><option selected value="un centro quirúrgico">un centro quirúrgico</option><option value="un grupo quirúrgico">un grupo quirúrgico</option><option value="un consultorio de especialidad">un consultorio de especialidad</option><option value="un centro de imagenología">un centro de imagenología</option><option value="otra organización">otra organización</option></select>. Escríbame a <input class="i-mail" id="mMail" name="email" type="email" placeholder="correo" aria-label="Correo electrónico" autocomplete="email">.
       </p>
-      <div class="go"><button class="pill" type="submit">Enviar <span class="arr">→</span></button><small>Abre su aplicación de correo con esta nota, dirigida a hello@nextcoreai.ai. Por favor, no incluya información de pacientes.</small></div>
+      <input type="text" id="mWeb" name="hp_site" tabindex="-1" autocomplete="new-password" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><div class="go"><button class="pill" type="submit">Enviar <span class="arr">→</span></button><small>Envía directo a hello@nextcoreai.ai (con respaldo en 1 toque para Gmail o copiar). Por favor, no incluya información de pacientes.</small></div>
       <p class="done" role="status">Gracias. Su aplicación de correo debería abrirse con la nota lista para enviar.</p>
     </form>
   </div>
@@ -1423,7 +1423,7 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
     <div><b class="mono">Qué hace</b><a href="/es/work/prior-auth/">Autorización previa</a><a href="/es/work/phone-agents/">Agentes telefónicos</a><a href="/es/work/scheduling/">Agenda de citas</a><a href="/es/work/payment-posting/">Registro de pagos</a><a href="/es/see-it-work/">Todas las demos</a></div>
     <div><b class="mono">Productos</b><a href="/es/platform/">NextOS para medicina</a><a href="/es/mri-ai/">IA para resonancia</a><a href="/es/ai-lab/">Nextcore Labs</a></div>
     <div><b class="mono">Empresa</b><a href="/es/about/">Quiénes somos</a><a href="/es/proof/">Prueba</a><a href="/es/partners/">Socios</a><a href="/es/trust/">Confianza y fuentes</a></div>
-    <div><b class="mono">Contacto</b><span>hello@nextcoreai.ai</span><span>+1 (786) 733-2620</span><a href="https://www.nextcoreai.ai/privacy/">Privacidad (en inglés)</a><a href="https://www.nextcoreai.ai/terms/">Términos (en inglés)</a></div>
+    <div><b class="mono">Contacto</b><a href="mailto:hello@nextcoreai.ai">hello@nextcoreai.ai</a><a href="tel:+17867332620">+1 (786) 733-2620</a><a href="https://www.nextcoreai.ai/privacy/">Privacidad (en inglés)</a><a href="https://www.nextcoreai.ai/terms/">Términos (en inglés)</a></div>
   </div>
   <div class="wrap legal2"><span>© 2026 Nextcore AI Inc. · Miami, Florida</span><span>Todas las demos usan organizaciones ficticias y datos de muestra</span></div>
 </footer>
@@ -1445,10 +1445,30 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
   var form=document.getElementById('madlib');
   if(form) form.addEventListener('submit',function(e){
     e.preventDefault();
-    var g=function(id){return (document.getElementById(id).value||'').trim()};
-    var body='Necesito '+(g('mNeed')||'[lo que necesitamos]')+'.\nSoy '+(g('mName')||'[nombre]')+' de '+(g('mCo')||'[empresa]')+' en '+g('mInd')+'.\nEscríbame a '+(g('mMail')||'[correo]')+'.';
-    location.href='mailto:hello@nextcoreai.ai?subject='+encodeURIComponent((form.dataset.subject||'Nextcore')+': '+(g('mCo')||'new inquiry'))+'&body='+encodeURIComponent(body);
-    form.classList.add('sent');
+    var g=function(id){var el=document.getElementById(id);return el?(el.value||'').trim():''};
+    var mail=document.getElementById('mMail'), btn=form.querySelector('button[type=submit]'), done=form.querySelector('.done');
+    if(btn&&btn.disabled) return;
+    var data={need:g('mNeed')||'un análisis de oportunidades gratuito',name:g('mName'),company:g('mCo'),industry:g('mInd'),email:g('mMail'),page:location.pathname,website:g('mWeb')};
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)){form.classList.remove('sent');if(mail){mail.focus();mail.setAttribute('aria-invalid','true');mail.classList.add('need-it');mail.addEventListener('input',function(){mail.classList.remove('need-it');mail.removeAttribute('aria-invalid');},{once:true});}return;}
+    if(mail){mail.removeAttribute('aria-invalid');mail.classList.remove('need-it');}
+    var subj=(form.dataset.subject||'Nextcore Medical')+': '+(data.company||'nueva consulta');
+    var body='Necesito '+data.need+'.\nSoy '+(data.name||'[nombre]')+' de '+(data.company||'[organización]')+' ('+data.industry+').\nEscríbame a '+data.email+'.';
+    var orig=btn?btn.innerHTML:''; if(btn){btn.disabled=true;btn.textContent='Enviando…';}
+    function showFallback(){
+      if(btn){btn.disabled=false;btn.innerHTML=orig;}
+      form.classList.add('sent');
+      if(!done) return;
+      var gmail='https://mail.google.com/mail/?view=cm&fs=1&to=hello@nextcoreai.ai&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+      var mailto='mailto:hello@nextcoreai.ai?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+      done.innerHTML='<span>Envíe en 1 toque (o copie para enviar a <strong>hello@nextcoreai.ai</strong>):</span><span class="fb-acts"><a class="fb-btn pri" href="'+gmail+'" target="_blank" rel="noopener">Abrir en Gmail ↗</a><a class="fb-btn" href="'+mailto+'">App de correo</a><button type="button" class="fb-btn" id="mCopyBtn">Copiar nota</button><a class="fb-btn" href="tel:+17867332620">Llamar (786) 733-2620</a></span>';
+      var cb=document.getElementById('mCopyBtn');
+      if(cb) cb.addEventListener('click',function(){var txt='Para: hello@nextcoreai.ai\nAsunto: '+subj+'\n\n'+body;function ok(){cb.textContent='Copiado ✓';}function fail(){try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var c=document.execCommand('copy');document.body.removeChild(ta);if(c){ok();return;}}catch(_){}cb.textContent='No se pudo copiar — hello@nextcoreai.ai';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fail);}else{fail();}});
+    }
+    var ac=typeof AbortController!=='undefined'?new AbortController():null;
+    var tm=ac?setTimeout(function(){ac.abort()},6500):null;
+    fetch('https://nextcoreai-api.onrender.com/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ac?ac.signal:undefined})
+      .then(function(r){if(tm)clearTimeout(tm);if(!r.ok)throw new Error(r.status);form.classList.add('sent');if(done)done.textContent='Gracias. Ya está en nuestra bandeja y le responderemos pronto.';if(btn)btn.textContent='Enviado ✓';})
+      .catch(function(){if(tm)clearTimeout(tm);showFallback();});
   });
 })();
 </script><script>
