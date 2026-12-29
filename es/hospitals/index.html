@@ -1485,8 +1485,8 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
         de <input class="i-co" id="mCo" name="company" placeholder="organización" aria-label="Organización" autocomplete="organization">,
         <select id="mInd" name="industry" aria-label="Tipo de organización"><option selected value="un hospital">un hospital</option><option value="un centro quirúrgico">un centro quirúrgico</option><option value="un grupo quirúrgico">un grupo quirúrgico</option><option value="un consultorio de especialidad">un consultorio de especialidad</option><option value="un centro de imagenología">un centro de imagenología</option><option value="otra organización">otra organización</option></select>. Escríbame a <input class="i-mail" id="mMail" name="email" type="email" placeholder="correo" aria-label="Correo electrónico" autocomplete="email">.
       </p>
-      <input type="text" id="mWeb" name="hp_site" tabindex="-1" autocomplete="new-password" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><div class="go"><button class="pill" type="submit">Enviar <span class="arr">→</span></button><small>Envía directo a hello@nextcoreai.ai (con respaldo en 1 toque para Gmail o copiar). Por favor, no incluya información de pacientes.</small></div>
-      <p class="done" role="status">Gracias. Su aplicación de correo debería abrirse con la nota lista para enviar.</p>
+      <input type="text" id="mWeb" name="hp_site" tabindex="-1" autocomplete="new-password" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="hidden" id="mUtmSource" name="utm_source"><input type="hidden" id="mUtmMedium" name="utm_medium"><input type="hidden" id="mUtmCampaign" name="utm_campaign"><input type="hidden" id="mUtmContent" name="utm_content"><input type="hidden" id="mTwclid" name="twclid"><input type="hidden" id="mLandingUrl" name="landing_url"><input type="hidden" id="mSubmittedAt" name="submitted_at"><div class="go"><button class="pill" type="submit">Enviar <span class="arr">→</span></button><small>Envía directo a hello@nextcoreai.ai (con respaldo en 1 toque para Gmail o copiar). Por favor, no incluya información de pacientes.</small></div>
+      <div class="done" role="status"></div>
     </form>
   </div>
 </section>
@@ -1517,34 +1517,148 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
     var cards=[].slice.call(ex.querySelectorAll('.fcard')), fr=ex.querySelector('iframe');
     cards.forEach(function(c){ c.addEventListener('click',function(){ cards.forEach(function(x){ x.classList.toggle('on',x===c); x.setAttribute('aria-selected',x===c?'true':'false'); }); if(fr.getAttribute('src')!==c.dataset.src) fr.setAttribute('src',c.dataset.src); }); });
   });
-  var form=document.getElementById('madlib');
-  if(form) form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var g=function(id){var el=document.getElementById(id);return el?(el.value||'').trim():''};
-    var mail=document.getElementById('mMail'), btn=form.querySelector('button[type=submit]'), done=form.querySelector('.done');
-    if(btn&&btn.disabled) return;
-    var data={need:g('mNeed')||'un análisis de oportunidades gratuito',name:g('mName'),company:g('mCo'),industry:g('mInd'),email:g('mMail'),page:location.pathname,website:g('mWeb')};
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)){form.classList.remove('sent');if(mail){mail.focus();mail.setAttribute('aria-invalid','true');mail.classList.add('need-it');mail.addEventListener('input',function(){mail.classList.remove('need-it');mail.removeAttribute('aria-invalid');},{once:true});}return;}
-    if(mail){mail.removeAttribute('aria-invalid');mail.classList.remove('need-it');}
-    var subj=(form.dataset.subject||'Nextcore Medical')+': '+(data.company||'nueva consulta');
-    var body='Necesito '+data.need+'.\nSoy '+(data.name||'[nombre]')+' de '+(data.company||'[organización]')+' ('+data.industry+').\nEscríbame a '+data.email+'.';
-    var orig=btn?btn.innerHTML:''; if(btn){btn.disabled=true;btn.textContent='Enviando…';}
-    function showFallback(){
-      if(btn){btn.disabled=false;btn.innerHTML=orig;}
-      form.classList.add('sent');
-      if(!done) return;
-      var gmail='https://mail.google.com/mail/?view=cm&fs=1&to=hello@nextcoreai.ai&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-      var mailto='mailto:hello@nextcoreai.ai?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-      done.innerHTML='<span>Envíe en 1 toque (o copie para enviar a <strong>hello@nextcoreai.ai</strong>):</span><span class="fb-acts"><a class="fb-btn pri" href="'+gmail+'" target="_blank" rel="noopener">Abrir en Gmail ↗</a><a class="fb-btn" href="'+mailto+'">App de correo</a><button type="button" class="fb-btn" id="mCopyBtn">Copiar nota</button><a class="fb-btn" href="tel:+17867332620">Llamar (786) 733-2620</a></span>';
-      var cb=document.getElementById('mCopyBtn');
-      if(cb) cb.addEventListener('click',function(){var txt='Para: hello@nextcoreai.ai\nAsunto: '+subj+'\n\n'+body;function ok(){cb.textContent='Copiado ✓';}function fail(){try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var c=document.execCommand('copy');document.body.removeChild(ta);if(c){ok();return;}}catch(_){}cb.textContent='No se pudo copiar — hello@nextcoreai.ai';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fail);}else{fail();}});
-    }
+  var API='https://nextcoreai-api.onrender.com/contact';
+  var ATTR_KEY='nc_attr_v1', QUEUE_KEY='nc_pending_leads_v1';
+  var flushing=false, pendingFlush=false;
+  function getAttr(){
+    var a={utm_source:'',utm_medium:'',utm_campaign:'',utm_content:'',twclid:'',landing_url:'',landed_at:''};
+    try{var s=sessionStorage.getItem(ATTR_KEY);if(s){var p=JSON.parse(s);if(p&&typeof p==='object')Object.assign(a,p);}}catch(_){}
+    try{
+      var q=new URLSearchParams(location.search);
+      ['utm_source','utm_medium','utm_campaign','utm_content','twclid'].forEach(function(k){var v=(q.get(k)||'').trim();if(v)a[k]=v;});
+      if(!a.landing_url) a.landing_url=location.href;
+      if(!a.landed_at) a.landed_at=new Date().toISOString();
+      sessionStorage.setItem(ATTR_KEY,JSON.stringify(a));
+    }catch(_){}
+    return a;
+  }
+  function syncHidden(a,ts){
+    var map={mUtmSource:a.utm_source,mUtmMedium:a.utm_medium,mUtmCampaign:a.utm_campaign,mUtmContent:a.utm_content,mTwclid:a.twclid,mLandingUrl:a.landing_url,mSubmittedAt:ts||''};
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)el.value=map[id]||'';});
+  }
+  var curAttr=getAttr(); syncHidden(curAttr,'');
+  function postOnce(payload,ms){
     var ac=typeof AbortController!=='undefined'?new AbortController():null;
-    var tm=ac?setTimeout(function(){ac.abort()},6500):null;
-    fetch('https://nextcoreai-api.onrender.com/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ac?ac.signal:undefined})
-      .then(function(r){if(tm)clearTimeout(tm);if(!r.ok)throw new Error(r.status);form.classList.add('sent');if(done)done.textContent='Gracias. Ya está en nuestra bandeja y le responderemos pronto.';if(btn)btn.textContent='Enviado ✓';})
-      .catch(function(){if(tm)clearTimeout(tm);showFallback();});
-  });
+    var tm=ac?setTimeout(function(){ac.abort()},ms):null;
+    return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ac?ac.signal:undefined})
+      .then(function(r){if(tm)clearTimeout(tm);if(!r.ok)throw new Error('HTTP '+r.status);return r;})
+      .catch(function(err){if(tm)clearTimeout(tm);throw err;});
+  }
+  function postWithRetry(payload,onRetry){
+    var waits=[1200,2500], attempt=0;
+    function run(){
+      return postOnce(payload,15000).catch(function(err){
+        if(attempt<waits.length){var w=waits[attempt++];if(onRetry)onRetry(attempt);return new Promise(function(res){setTimeout(res,w)}).then(run);}
+        throw err;
+      });
+    }
+    return run();
+  }
+  function readQueue(){
+    try{
+      var raw=JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]');
+      if(!Array.isArray(raw)) return [];
+      return raw.map(function(x,i){return x&&x.id&&x.payload?x:{id:'legacy-'+i+'-'+Date.now(),payload:x};});
+    }catch(_){return [];}
+  }
+  function enqueueLead(payload){
+    try{
+      var list=readQueue();
+      list.push({id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),payload:payload});
+      if(list.length>10) list=list.slice(-10);
+      localStorage.setItem(QUEUE_KEY,JSON.stringify(list));
+    }catch(_){}
+  }
+  function flushQueue(){
+    if(flushing){pendingFlush=true;return;}
+    var snap=readQueue();
+    if(!snap.length) return;
+    flushing=true; pendingFlush=false;
+    var okIds={};
+    Promise.all(snap.map(function(entry){
+      return postOnce(entry.payload,12000).then(function(){okIds[entry.id]=true;}).catch(function(){});
+    })).then(function(){
+      try{
+        var latest=readQueue().filter(function(entry){return !okIds[entry.id];});
+        if(latest.length) localStorage.setItem(QUEUE_KEY,JSON.stringify(latest));
+        else localStorage.removeItem(QUEUE_KEY);
+      }catch(_){}
+      flushing=false;
+      if(pendingFlush){pendingFlush=false;flushQueue();}
+    });
+  }
+  flushQueue();
+  addEventListener('online',flushQueue);
+  var form=document.getElementById('madlib');
+  if(form){
+    var btn0=form.querySelector('button[type=submit]'), origBtn=btn0?btn0.innerHTML:'', submitting=false;
+    var mail0=document.getElementById('mMail');
+    if(mail0) mail0.addEventListener('input',function(){mail0.removeAttribute('aria-invalid');mail0.classList.remove('need-it');});
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(submitting||(btn0&&btn0.disabled)) return;
+      var g=function(id){var el=document.getElementById(id);return el?(el.value||'').trim():''};
+      var mail=document.getElementById('mMail'), btn=form.querySelector('button[type=submit]'), done=form.querySelector('.done');
+      var a=getAttr(), ts=new Date().toISOString();
+      syncHidden(a,ts);
+      var emailVal=g('mMail');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)){
+        form.classList.remove('sent');
+        if(mail){mail.focus();mail.setAttribute('aria-invalid','true');mail.classList.add('need-it');}
+        return;
+      }
+      if(mail){mail.removeAttribute('aria-invalid');mail.classList.remove('need-it');}
+      var parts=[];
+      if(a.utm_source) parts.push('utm_source='+a.utm_source);
+      if(a.utm_medium) parts.push('utm_medium='+a.utm_medium);
+      if(a.utm_campaign) parts.push('utm_campaign='+a.utm_campaign);
+      if(a.utm_content) parts.push('utm_content='+a.utm_content);
+      if(a.twclid) parts.push('twclid='+a.twclid);
+      parts.push('landing='+(a.landing_url||location.href));
+      parts.push('ts='+ts);
+      var attrText=parts.join(' | ');
+      var data={need:g('mNeed')||'un análisis de oportunidades gratuito',name:g('mName'),company:g('mCo'),industry:g('mInd'),email:emailVal,page:location.pathname+' | '+attrText,website:g('mWeb'),utm_source:a.utm_source,utm_medium:a.utm_medium,utm_campaign:a.utm_campaign,utm_content:a.utm_content,twclid:a.twclid,landing_url:a.landing_url||location.href,landed_at:a.landed_at||ts,submitted_at:ts};
+      var subj=(form.dataset.subject||'Nextcore Medical')+': '+(data.company||'nueva consulta');
+      var body='Necesito '+data.need+'.\nSoy '+(data.name||'[nombre]')+' de '+(data.company||'[organización]')+' ('+data.industry+').\nEscríbame a '+data.email+'.\n---\n'+attrText;
+      submitting=true;
+      if(btn){btn.disabled=true;btn.textContent='Enviando…';}
+      function showFallback(){
+        enqueueLead(data);
+        submitting=false;
+        if(btn){btn.disabled=false;btn.innerHTML=origBtn;}
+        form.classList.add('sent');
+        if(!done) return;
+        done.textContent='';
+        var lead=document.createElement('span');
+        lead.appendChild(document.createTextNode('Guardamos su solicitud para reintentar automáticamente. También puede enviarla ahora a '));
+        var em=document.createElement('strong'); em.textContent='hello@nextcoreai.ai';
+        lead.appendChild(em); lead.appendChild(document.createTextNode(':'));
+        var acts=document.createElement('div'); acts.className='fb-acts';
+        var aGmail=document.createElement('a'); aGmail.className='fb-btn pri'; aGmail.target='_blank'; aGmail.rel='noopener';
+        aGmail.href='https://mail.google.com/mail/?view=cm&fs=1&to=hello@nextcoreai.ai&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+        aGmail.textContent='Abrir en Gmail ↗';
+        var aMail=document.createElement('a'); aMail.className='fb-btn';
+        aMail.href='mailto:hello@nextcoreai.ai?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+        aMail.textContent='App de correo';
+        var bCopy=document.createElement('button'); bCopy.type='button'; bCopy.className='fb-btn'; bCopy.id='mCopyBtn'; bCopy.textContent='Copiar nota';
+        bCopy.addEventListener('click',function(){
+          var full='Para: hello@nextcoreai.ai\nAsunto: '+subj+'\n\n'+body;
+          function ok(){bCopy.textContent='Copiado ✓';}
+          function legacy(){
+            try{var ta=document.createElement('textarea');ta.value=full;ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();var res=document.execCommand&&document.execCommand('copy');document.body.removeChild(ta);if(res){ok();return;}}catch(_){}
+            bCopy.textContent='Copie hello@nextcoreai.ai';
+          }
+          if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(full).then(ok).catch(legacy);}else{legacy();}
+        });
+        var aCall=document.createElement('a'); aCall.className='fb-btn'; aCall.href='tel:+17867332620'; aCall.textContent='Llamar (786) 733-2620';
+        acts.appendChild(aGmail); acts.appendChild(aMail); acts.appendChild(bCopy); acts.appendChild(aCall);
+        done.appendChild(lead); done.appendChild(acts);
+      }
+      postWithRetry(data,function(){if(btn)btn.textContent='Reintentando…';})
+        .then(function(){submitting=false;form.classList.add('sent');if(done)done.textContent='Gracias. Ya está en nuestra bandeja y le responderemos pronto.';if(btn){btn.disabled=true;btn.textContent='Enviado ✓';}})
+        .catch(function(){showFallback();});
+    });
+  }
 })();
 </script><script>
 (function(){var f=document.querySelector('.libf');if(!f)return;var g=document.querySelector('.caps');var bs=[].slice.call(f.querySelectorAll('button')),cs=[].slice.call(g.querySelectorAll('.cap-c'));cs.forEach(function(c,i){c.dataset.o=i});
