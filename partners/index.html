@@ -394,6 +394,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 footer .wm{font-size:18px;color:var(--ink)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.nc-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:680px;margin:0 auto;background:#FFFFFF;color:#0F172A;border:1px solid #CBD5E1;border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(15,23,42,.10);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:13px;line-height:1.4}.nc-consent[hidden]{display:none}.nc-consent p{margin:0;flex:1 1 260px;color:#0F172A}.nc-consent .nc-cbtns{display:flex;gap:8px;flex-shrink:0}.nc-consent button{border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid #CBD5E1;background:#F8FAFC;color:#0F172A}.nc-consent button.nc-acc{background:#0F172A;color:#FFFFFF;border-color:#0F172A}
 </style>
 <style>
 /* ── Edward page ── */
@@ -1463,6 +1465,7 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
   </div>
   <div class="wrap legal2"><span>© 2026 Nextcore AI Inc. · Miami, Florida</span><span>Every demo uses fictional organizations and sample data</span></div>
 </footer>
+<div class="nc-consent" id="ncConsent" role="dialog" aria-label="Privacy preferences" hidden><p>We use privacy-safe measurement to evaluate ads. No personal details or patient information are ever shared.</p><div class="nc-cbtns"><button type="button" id="ncDec">Decline</button><button type="button" class="nc-acc" id="ncAcc">Accept</button></div></div>
 <script>
 (function(){
   var root=document.documentElement;
@@ -1478,6 +1481,40 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
     var cards=[].slice.call(ex.querySelectorAll('.fcard')), fr=ex.querySelector('iframe');
     cards.forEach(function(c){ c.addEventListener('click',function(){ cards.forEach(function(x){ x.classList.toggle('on',x===c); x.setAttribute('aria-selected',x===c?'true':'false'); }); if(fr.getAttribute('src')!==c.dataset.src) fr.setAttribute('src',c.dataset.src); }); });
   });
+  var CONSENT_KEY='nc_ad_consent_v1', leadFired=false;
+  function getConsent(){try{return localStorage.getItem(CONSENT_KEY)||'';}catch(_){return '';}}
+  function hasAdConsent(){return getConsent()==='granted';}
+  function loadXPixel(){
+    if(!hasAdConsent()||window.__ncXPixelLoaded) return;
+    window.__ncXPixelLoaded=true;
+    !function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+    window.twq('config','roqlk');
+  }
+  function newConvId(){
+    if(typeof crypto!=='undefined'&&crypto.randomUUID) return crypto.randomUUID();
+    return 'nc-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+  }
+  function fireXLead(){
+    if(leadFired||!hasAdConsent()) return;
+    leadFired=true;
+    loadXPixel();
+    if(typeof window.twq==='function'){
+      window.twq('event','tw-roqlk-roqln',{conversion_id:newConvId()});
+    }
+  }
+  function initConsent(){
+    var st=getConsent();
+    if(st==='granted'){loadXPixel();return;}
+    if(st==='denied') return;
+    var bar=document.getElementById('ncConsent');
+    if(!bar) return;
+    bar.hidden=false;
+    var acc=document.getElementById('ncAcc'), dec=document.getElementById('ncDec');
+    if(acc) acc.addEventListener('click',function(){try{localStorage.setItem(CONSENT_KEY,'granted');}catch(_){} bar.hidden=true; loadXPixel();});
+    if(dec) dec.addEventListener('click',function(){try{localStorage.setItem(CONSENT_KEY,'denied');}catch(_){} bar.hidden=true;});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initConsent);
+  else initConsent();
   var API='https://nextcoreai-api.onrender.com/contact';
   var ATTR_KEY='nc_attr_v1', QUEUE_KEY='nc_pending_leads_v1';
   var flushing=false, pendingFlush=false;
@@ -1616,7 +1653,7 @@ section.tight{padding-block:clamp(52px,7vw,88px)}
         done.appendChild(lead); done.appendChild(acts);
       }
       postWithRetry(data,function(){if(btn)btn.textContent='Retrying…';})
-        .then(function(){submitting=false;form.classList.add('sent');if(done)done.textContent='Thanks. It\'s in our inbox, and we\'ll be in touch soon.';if(btn){btn.disabled=true;btn.textContent='Sent ✓';}})
+        .then(function(){submitting=false;form.classList.add('sent');fireXLead();if(done)done.textContent='Thanks. It\'s in our inbox, and we\'ll be in touch soon.';if(btn){btn.disabled=true;btn.textContent='Sent ✓';}})
         .catch(function(){showFallback();});
     });
   }
